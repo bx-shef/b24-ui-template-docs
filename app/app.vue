@@ -11,6 +11,15 @@ watch(
     open.value = false
   }
 )
+const { data: entries } = await useGuideIndex()
+const searchLinks = computed(() =>
+  (entries.value ?? []).map((item) => ({
+    label: item.title,
+    to: item.path,
+    description: item.description
+  }))
+)
+
 const links = [
   { label: 'Открытие смены', to: '/guide/start' },
   { label: 'Поставка', to: '/guide/content' },
@@ -21,8 +30,17 @@ const links = [
   <B24App>
     <B24Header v-model:open="open">
       <template #left><NuxtLink to="/" class="font-bold text-lg">Смена</NuxtLink></template>
-      <B24NavigationMenu :items="links" aria-label="Разделы" />
-      <template #right><B24ColorModeButton /></template>
+      <B24ContentSearchButton
+        class="hidden lg:inline-flex"
+        label="Поиск по статьям"
+        :collapsed="false"
+      />
+      <template #right
+        ><B24ContentSearchButton
+          class="lg:hidden"
+          label="Поиск по статьям"
+          collapsed /><B24ColorModeButton
+      /></template>
       <template #body
         ><B24NavigationMenu
           :items="links"
@@ -31,6 +49,7 @@ const links = [
           @click="open = false"
       /></template>
     </B24Header>
+    <B24ContentSearch :links="searchLinks" title="Поиск по статьям" placeholder="Название статьи" />
     <NuxtPage />
     <B24Separator />
     <B24Footer>
