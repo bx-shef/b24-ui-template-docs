@@ -17,12 +17,10 @@ const { open: searchOpen } = useContentSearch()
 watch(searchOpen, (value) => {
   if (value) trackAction('docs_search')
 })
-const searchLinks = computed(() =>
-  (entries.value ?? []).map((item) => ({
-    label: item.title,
-    to: item.path,
-    description: item.description
-  }))
+const { data: sections } = await useLazyAsyncData(
+  'guide-search-sections',
+  () => queryCollectionSearchSections('guide'),
+  { server: false }
 )
 
 const links = [
@@ -54,7 +52,12 @@ const links = [
           @click="open = false"
       /></template>
     </B24Header>
-    <B24ContentSearch :links="searchLinks" title="Поиск по статьям" placeholder="Название статьи" />
+    <B24ContentSearch
+      :navigation="entries ?? []"
+      :files="sections ?? []"
+      title="Поиск по статьям"
+      placeholder="Название статьи или текст"
+    />
     <NuxtPage />
     <B24Separator />
     <B24Footer>

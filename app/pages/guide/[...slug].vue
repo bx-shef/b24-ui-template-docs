@@ -62,18 +62,9 @@ useSeoMeta({
         </div>
       </template>
       <article>
-        <B24PageHeader
-          :title="page.title"
-          :description="page.description"
-          :links="[
-            {
-              label: 'Исходный Markdown',
-              to: '/api/raw/' + route.params.slug?.[0],
-              external: true,
-              onClick: () => trackAction('article_source_open')
-            }
-          ]"
-        />
+        <B24PageHeader :title="page.title" :description="page.description">
+          <template #links><ArticleActions :slug="String(route.params.slug?.[0])" /></template>
+        </B24PageHeader>
         <B24PageBody>
           <ContentRenderer :value="page" class="grid gap-3" />
           <B24Separator v-if="surround?.some(Boolean)" />
