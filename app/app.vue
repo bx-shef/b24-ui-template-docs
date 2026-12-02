@@ -4,74 +4,56 @@ const route = useRoute()
 const canonical = computed(() => new URL(route.path, 'https://docs.templates.bx-shef.by').href)
 useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
 useSeoMeta({ ogUrl: () => canonical.value })
-useColorMode()
-const open = ref(false)
-watch(
-  () => route.fullPath,
-  () => {
-    open.value = false
-  }
-)
-const { data: entries } = await useGuideIndex()
 const { open: searchOpen } = useContentSearch()
-watch(searchOpen, (value) => {
-  if (value) trackAction('docs_search')
-})
-const { data: sections } = await useLazyAsyncData(
-  'guide-search-sections',
-  () => queryCollectionSearchSections('guide'),
-  { server: false }
-)
+watch(searchOpen, value => { if (value) trackAction('docs_search') })
+const { seo } = useAppConfig()
 
-const links = [
-  { label: 'Открытие смены', to: '/guide/start' },
-  { label: 'Поставка', to: '/guide/content' },
-  { label: 'Передача смены', to: '/guide/handover' }
-]
+const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))
+const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSections('docs'), {
+  server: false
+})
+
+useHead({
+  meta: [
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+  ],
+  link: [
+    { rel: 'icon', href: '/favicon.ico' }
+  ],
+  htmlAttrs: {
+    lang: 'ru'
+  }
+})
+
+useSeoMeta({
+  titleTemplate: `%s - ${seo?.siteName}`,
+  ogSiteName: seo?.siteName,
+  twitterCard: 'summary_large_image'
+})
+
+provide('navigation', navigation)
 </script>
+
 <template>
   <B24App :locale="ru">
-    <B24Header v-model:open="open">
-      <template #left><NuxtLink to="/" class="font-bold text-lg">Смена</NuxtLink></template>
-      <B24ContentSearchButton
-        class="hidden lg:inline-flex"
-        label="Поиск по статьям"
-        :collapsed="false"
+    <NuxtLoadingIndicator />
+
+    <AppHeader />
+
+    <B24Main>
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
+    </B24Main>
+
+    <AppFooter />
+
+    <ClientOnly>
+      <LazyB24ContentSearch
+        :files="files ?? []"
+        placeholder="Найти в документации"
+        :navigation="navigation ?? []"
       />
-      <template #right
-        ><B24ContentSearchButton
-          class="lg:hidden"
-          label="Поиск по статьям"
-          collapsed /><B24ColorModeButton
-      /></template>
-      <template #body
-        ><B24NavigationMenu
-          :items="links"
-          orientation="vertical"
-          aria-label="Разделы"
-          @click="open = false"
-      /></template>
-    </B24Header>
-    <B24ContentSearch
-      :navigation="entries ?? []"
-      :files="sections ?? []"
-      title="Поиск по статьям"
-      placeholder="Название статьи или текст"
-    />
-    <NuxtPage />
-    <B24Separator />
-    <B24Footer>
-      <template #left><span>Смена · Кофейня</span></template>
-      <template #right
-        ><nav aria-label="Ресурсы" class="flex flex-wrap items-center gap-3">
-          <B24Link to="https://www.bitrix24.ru/features/company/knowledge-base/"
-            >База знаний Битрикс24</B24Link
-          >
-          <B24Link to="https://landing.templates.bx-shef.by/">Другой пример: Форма дерева</B24Link>
-          <B24Link to="https://github.com/bx-shef/b24-ui-template-docs">GitHub</B24Link>
-        </nav>
-        <TemplateTools
-      /></template>
-    </B24Footer>
+    </ClientOnly>
   </B24App>
 </template>

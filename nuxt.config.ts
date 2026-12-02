@@ -3,31 +3,31 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
-      title: 'Справочник управляющего кофейней · Смена',
+      title: 'Документация Битрикс24 UI',
       meta: [
         {
           name: 'description',
-          content: 'Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни.'
+          content: 'Шаблон документации с поиском, Markdown, примерами компонентов и MCP для базы знаний Битрикс24.'
         },
-        { property: 'og:title', content: 'Справочник управляющего кофейней · Смена' },
+        { property: 'og:title', content: 'Документация Битрикс24 UI' },
         {
           property: 'og:description',
-          content: 'Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни.'
+          content: 'Шаблон документации с поиском, Markdown, примерами компонентов и MCP для базы знаний Битрикс24.'
         },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'ru_RU' },
-        { property: 'og:site_name', content: 'Смена' },
+        { property: 'og:site_name', content: 'Битрикс24 UI' },
         { property: 'og:image', content: 'https://docs.templates.bx-shef.by/og.png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'Справочник управляющего кофейней — Кофейня' },
+        { property: 'og:image:alt', content: 'Главная страница документации Битрикс24 UI' },
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       script: [
         {
           type: 'application/ld+json',
           textContent:
-            '{"@context": "https://schema.org", "@type": "WebSite", "name": "Справочник управляющего кофейней · Смена", "url": "https://docs.templates.bx-shef.by/", "description": "Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни.", "inLanguage": "ru"}'
+            '{"@context": "https://schema.org", "@type": "WebSite", "name": "Документация Битрикс24 UI", "url": "https://docs.templates.bx-shef.by/", "description": "Шаблон документации с поиском, Markdown, примерами компонентов и MCP для базы знаний Битрикс24.", "inLanguage": "ru"}'
         }
       ]
     }
@@ -38,7 +38,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     experimental: { asyncContext: true },
-    serverAssets: [{ baseName: 'guide', dir: './content/guide' }]
+    serverAssets: [{ baseName: 'guide', dir: './content/guide' }, { baseName: 'docs', dir: './content' }]
   },
   mcp: {
     name: 'Bitrix24 UI Docs Template'

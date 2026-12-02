@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const props = defineProps<{ slug: string }>()
-const rawPath = computed(() => '/api/raw/' + encodeURIComponent(props.slug))
+const props = defineProps<{ path: string }>()
+const rawPath = computed(() => '/raw' + props.path + '.md')
 const sourceUrl = computed(() => 'https://docs.templates.bx-shef.by' + rawPath.value)
 const assistantPrompt = computed(() =>
   encodeURIComponent('Прочитай инструкцию ' + sourceUrl.value + ' для обсуждения регламента.')
@@ -8,7 +8,7 @@ const assistantPrompt = computed(() =>
 const status = ref('')
 const manualText = ref('')
 watch(
-  () => props.slug,
+  () => props.path,
   () => {
     status.value = ''
     manualText.value = ''
