@@ -29,6 +29,7 @@ async function verify(browser, width, colorScheme) {
     await visit('/getting-started/installation')
     await page.getByRole('heading', { name: 'Установка', exact: true }).first().waitFor()
     await page.getByRole('button', { name: 'Скопировать статью', exact: true }).click()
+    await page.getByText('Статья скопирована.', { exact: true }).waitFor()
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Установка/)
     const markdown = await page.request.get(base + '/llms-full.txt')
     assert.equal(markdown.status(), 200)
