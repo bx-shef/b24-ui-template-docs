@@ -1,31 +1,55 @@
-# Bitrix24 UI · docs
+# Docs · Битрикс24 UI
 
-Самостоятельный шаблон на Node.js 24 и `@bxshefby/b24ui-nuxt@2.16.1`. Демонстрационный сценарий работает с локальными данными и без настроек портала.
+[![Docs — готовый шаблон приложения](screenshots/readme-cover.webp)](https://docs.templates.bx-shef.by/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://docs.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-docs.git
+cd b24-ui-template-docs
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. Инструменты документации приложения доступны по маршруту `/mcp`.
+
+Шаблон базы знаний на Nuxt Content. Главная, страницы статей, поиск, оглавление, ссылки на соседние материалы и действия с Markdown перенесены из Nuxt UI Docs. Русские статьи показывают настройку сайта и оформление инструкций. В разделе «Регламенты кофейни» команда может пройти от открытия смены до передачи кассы.
+
+[Открыть демо](https://docs.templates.bx-shef.by/) · [Исходный шаблон Nuxt UI](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+
+![Главная страница документации](screenshots/desktop.png)
+
+## Что попробовать
+
+1. Нажмите «Начать работу». Откройте «Установка» в меню, перейдите к разделу оглавления и скопируйте текст статьи.
+2. Откройте поиск с помощью Ctrl+K или ⌘K. Введите «накладной» и перейдите прямо к найденному разделу регламента.
+3. В статье «Компоненты статьи» раскройте ответ и переключите вкладку. Соседние статьи доступны под текстом.
+4. Подключите MCP-клиент к `/mcp` и вызовите `list-pages`, затем `get-page` с путём статьи. Список Markdown-файлов доступен в `/llms.txt`, весь справочник — в `/llms-full.txt`.
+
+## Локальный запуск
+
+Установите Node.js 24. В этой ветке используйте команды:
 
 ```sh
 npm ci
-npm run lint
-npm run build
-npm run typecheck
-npm run preview
+npm run dev
 ```
 
-Для разработки используйте `npm run dev`. Production-сервер также запускается командой `node .output/server/index.mjs`.
+Перед публикацией:
 
-## Сценарий
+```sh
+npm run lint
+npm run typecheck
+npm run build
+node .output/server/index.mjs
+```
 
-Откройте /guide/start. Поиск фильтрует статьи по заголовку и описанию. Исходный Markdown доступен через /api/raw/start, индекс для агентов — через /llms.txt. Read-only MCP на /mcp предоставляет list-pages и get-page.
+## Публикация
 
-## Источники для сверки
+Docker-пайплайн берёт исходники из закреплённой ревизии, запускает Nuxt и задаёт номер GitHub Actions в `/template-build.json`. Откройте «О шаблоне» в подвале для перехода к сборке, семейству и настройкам анонимной статистики. В самостоятельном проекте GA4 и Метрика включаются через идентификаторы в метаданных сборки и согласие посетителя.
 
-- [nuxt-ui-templates/docs @e77cb1f](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+Дерево коллекции, включая активную ветвь, выводит B24ContentNavigation из Битрикс24 UI 2.19.0. Публикацию Markdown и списка ресурсов обслуживают nuxt-agent-discovery и nuxt-llms.
 
-## Предпросмотр
-
-![Docs · Nuxt · Bitrix24 UI](screenshots/desktop.png)
-
-[Мобильный экран](screenshots/mobile.png)
-
-## Ресурсы BX-SHEF
-
-[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+[Мобильный экран](screenshots/mobile.png) · [Каталог шаблонов](https://b24-ui.bx-shef.by/templates/) · [Библиотека](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/)

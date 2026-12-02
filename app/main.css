@@ -1,2 +1,15 @@
-@import "tailwindcss";
-@import "@bxshefby/b24ui-nuxt";
+@import 'tailwindcss';
+@import '@bxshefby/b24ui-nuxt';
+@source '../content/**/*';
+
+:root { --ui-primary: var(--ui-color-accent-main-primary); --b24ui-container-width: 90rem; }
+body { color: var(--ui-color-base-1); background: var(--ui-color-bg-content-primary); }
+.text-primary { color: var(--ui-color-accent-main-primary); }
+@media (prefers-reduced-motion: reduce) { .star-layer { animation: none !important; } }
+
+@font-face {
+  font-family: 'Template Inter';
+  src: url('/fonts/InterVariable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+}

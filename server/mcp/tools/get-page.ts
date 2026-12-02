@@ -1,18 +1,19 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
-import { queryCollection } from '@nuxt/content/server'
-import { useEvent, useStorage } from 'nitropack/runtime'
-import { createError } from 'h3'
+import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
+import { readArticle } from '../../utils/docs-markdown'
 
 export default defineMcpTool({
-  title: 'Get page',
-  description: 'Read one documentation page by slug.',
+  title: 'Прочитать статью',
+  description: 'Возвращает полный Markdown по пути из list-pages. Для старых интеграций поддерживается slug регламента кофейни.',
   annotations: { readOnlyHint: true },
-  inputSchema: { slug: z.string().regex(/^[a-z0-9-]+$/) },
-  async handler({ slug }) {
-    const page = await queryCollection(useEvent(), 'guide').path('/guide/' + slug).first()
-    const markdown = await useStorage('assets:guide').getItemRaw<string>(slug + '.md')
-    if (!page || !markdown) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
-    return { title: page.title, path: page.path, markdown: markdown.toString() }
+  inputSchema: {
+    path: z.string().optional().describe('Например, /getting-started/installation'),
+    slug: z.string().regex(/^[a-z0-9-]+$/).optional()
+  },
+  async handler({ path, slug }) {
+    const article = await readArticle(useEvent(), path || '/guide/' + slug)
+    if (!article) return { isError: true, content: [{ type: 'text' as const, text: 'Статья не найдена' }] }
+    return { content: [{ type: 'text' as const, text: JSON.stringify(article) }] }
   }
 })
