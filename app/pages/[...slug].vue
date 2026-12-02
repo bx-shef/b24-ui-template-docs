@@ -35,7 +35,8 @@ useSeoMeta({
 
 const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path))
 
-useSeoMeta({ ogType: 'article', ogImage: 'https://docs.templates.bx-shef.by/og.png' })
+useSeoMeta({ ogType: 'article' })
+defineOgImage('Docs', { title, description, headline: headline.value })
 onMounted(() => trackAction('article_open'))
 
 const links = computed(() => {

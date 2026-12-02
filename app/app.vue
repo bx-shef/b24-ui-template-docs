@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
+useColorMode()
 const route = useRoute()
 const canonical = computed(() => new URL(route.path, 'https://docs.templates.bx-shef.by').href)
 useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))

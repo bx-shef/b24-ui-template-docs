@@ -50,6 +50,6 @@ node .output/server/index.mjs
 
 Docker-пайплайн берёт исходники из закреплённой ревизии, запускает Nuxt и задаёт номер GitHub Actions в `/template-build.json`. Откройте «О шаблоне» в подвале для перехода к сборке, семейству и настройкам анонимной статистики. В самостоятельном проекте GA4 и Метрика включаются через идентификаторы в метаданных сборки и согласие посетителя.
 
-Дерево коллекции выводится штатным B24NavigationMenu. Прямой порт ContentNavigation в библиотеку отслеживается в [задаче #240](https://github.com/bx-shef/b24-ui/issues/240).
+Дерево коллекции, включая активную ветвь, выводит B24ContentNavigation из Битрикс24 UI 2.19.0. Публикацию Markdown и списка ресурсов обслуживают nuxt-agent-discovery и nuxt-llms.
 
 [Мобильный экран](screenshots/mobile.png) · [Каталог шаблонов](https://b24-ui.bx-shef.by/templates/) · [Библиотека](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/)

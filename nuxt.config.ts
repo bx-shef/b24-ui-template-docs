@@ -1,5 +1,7 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@bxshefby/b24ui-nuxt', '@nuxtjs/mcp-toolkit'],
+  modules: ['@nuxt/image', 'nuxt-og-image', '@nuxt/content', '@bxshefby/b24ui-nuxt', '@nuxtjs/mcp-toolkit', 'nuxt-llms', 'nuxt-agent-discovery'],
+  ogImage: { zeroRuntime: true, defaults: { width: 1200, height: 630 }, fontSubsets: ['latin', 'cyrillic'] },
+  site: { url: 'https://docs.templates.bx-shef.by', name: 'Документация Битрикс24 UI' },
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
@@ -36,7 +38,20 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: 'native' }
   },
+  agentDiscovery: { siteUrl: 'https://docs.templates.bx-shef.by', siteName: 'Документация Битрикс24 UI' },
+  llms: {
+    domain: 'https://docs.templates.bx-shef.by', title: 'Документация Битрикс24 UI',
+    description: 'Документация компонентов и регламентов для команды.',
+    full: { title: 'Битрикс24 UI — все статьи', description: 'Полный текст документации и примеров.' },
+    sections: [
+      { title: 'Начало работы', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/getting-started%' }] },
+      { title: 'Основы', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/essentials%' }] },
+      { title: 'AI', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/ai%' }] },
+      { title: 'Регламенты', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/guide%' }] }
+    ]
+  },
   nitro: {
+    prerender: { routes: ['/'], crawlLinks: true, ignore: ['/template-build.json'] },
     experimental: { asyncContext: true },
     serverAssets: [{ baseName: 'guide', dir: './content/guide' }, { baseName: 'docs', dir: './content' }]
   },

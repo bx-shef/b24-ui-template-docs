@@ -1,5 +1,6 @@
 export default defineAppConfig({
   colorMode: true,
+  colorModeInitialValue: 'auto',
   seo: { siteName: 'Документация Битрикс24 UI' },
   header: {
     to: '/', search: true, colorMode: true,
