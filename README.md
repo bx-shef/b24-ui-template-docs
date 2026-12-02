@@ -1,4 +1,19 @@
-# Документация на Битрикс24 UI
+# Docs · Битрикс24 UI
+
+[![Docs — готовый шаблон приложения](screenshots/readme-cover.webp)](https://docs.templates.bx-shef.by/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://docs.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-docs.git
+cd b24-ui-template-docs
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. Инструменты документации приложения доступны по маршруту `/mcp`.
 
 Шаблон базы знаний на Nuxt Content. Главная, страницы статей, поиск, оглавление, ссылки на соседние материалы и действия с Markdown перенесены из Nuxt UI Docs. Русские статьи показывают настройку сайта и оформление инструкций. В разделе «Регламенты кофейни» команда может пройти от открытия смены до передачи кассы.
 
