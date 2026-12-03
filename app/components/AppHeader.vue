@@ -23,7 +23,17 @@ const { header } = useAppConfig()
         :to="header?.to || '/'"
         class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
       >
-        <span class="font-bold tracking-tight"><span class="hidden sm:inline">Битрикс24 UI</span><span class="sm:hidden">B24 UI</span></span>
+        <B24ColorModeImage
+          v-if="header.logo.light || header.logo.dark"
+          :light="header.logo.light || header.logo.dark"
+          :dark="header.logo.dark || header.logo.light"
+          :alt="header.logo.alt"
+          class="h-6 w-auto"
+        />
+        <span v-else class="font-bold tracking-tight">
+          <span class="hidden sm:inline">{{ header.title }}</span>
+          <span class="sm:hidden">{{ header.shortTitle || header.title }}</span>
+        </span>
       </NuxtLink>
 
       <TemplateMenu />
