@@ -3,6 +3,9 @@ export default defineAppConfig({
   colorModeInitialValue: 'auto',
   seo: { siteName: 'Документация Битрикс24 UI' },
   header: {
+    title: 'Битрикс24 UI',
+    shortTitle: 'B24 UI',
+    logo: { light: '', dark: '', alt: 'Битрикс24 UI' },
     to: '/', search: true, colorMode: true,
     links: [{ icon: 'i-bx24-social-github', 'aria-label': 'GitHub', to: 'https://github.com/bx-shef/b24-ui-template-docs', target: '_blank' }]
   },

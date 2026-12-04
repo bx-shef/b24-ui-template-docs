@@ -12,6 +12,9 @@ async function verify(browser, width, colorScheme) {
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
     async function visit(path) {
       const response = await page.goto(base + path)
       assert.equal(response.status(), 200, path)
@@ -26,7 +29,11 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
-    await visit('/getting-started/installation')
+    await page.keyboard.press('Control+k')
+    const search = page.getByPlaceholder('Найти в документации')
+    await search.fill('Производственная сборка')
+    await page.getByRole('option').filter({ hasText: /Производственная сборка/ }).first().click()
+    await page.waitForURL(url => url.pathname === '/getting-started/installation')
     const preview = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
     assert.equal(preview.origin, 'https://docs.templates.bx-shef.by')
     const png = await page.request.get(base + preview.pathname)
