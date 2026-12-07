@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@bxshefby/b24ui-nuxt": "2.20.0",
+    "@bxshefby/icons-json": "0.7.0",
     "@nuxt/content": "3.17.0",
     "@nuxt/image": "2.2.1",
     "@nuxtjs/mcp-toolkit": "0.24.3",
@@ -45,6 +46,7 @@
     },
     "readdir-glob@3": {
       "minimatch": "11.0.10"
-    }
+    },
+    "@bxshefby/icons-json": "$@bxshefby/icons-json"
   }
 }
