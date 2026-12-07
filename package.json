@@ -16,6 +16,8 @@
   "dependencies": {
     "@bxshefby/b24ui-nuxt": "2.20.0",
     "@bxshefby/icons-json": "0.7.0",
+    "@iconify-json/lucide": "1.2.164",
+    "@iconify-json/simple-icons": "1.2.105",
     "@nuxt/content": "3.17.0",
     "@nuxt/image": "2.2.1",
     "@nuxtjs/mcp-toolkit": "0.24.3",

@@ -22,7 +22,7 @@ orientation: horizontal
   to: /getting-started
   color: air-primary
   size: xl
-  trailing-icon: i-bx24-outline-arrow-right-m
+  trailing-icon: i-bx24-outline-arrow-right-l
   ---
   Начать работу
   :::
@@ -132,7 +132,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
-  icon: i-bx24-outline-map
+  icon: i-bx24-outline-compass
   ---
   #title
   Навигация
@@ -172,7 +172,7 @@ orientation: horizontal
 #features
   :::b24-page-feature
   ---
-  icon: i-bx24-outline-file
+  icon: i-bx24-file-type-markdown
   ---
   #title
   Markdown и MDC
@@ -183,7 +183,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
-  icon: i-bx24-outline-file-with-check
+  icon: i-bx24-outline-file
   ---
   #title
   Адреса страниц
@@ -216,7 +216,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
-  icon: i-bx24-outline-create-file
+  icon: i-lucide-file-code
   ---
   #title
   Метаданные страницы
@@ -227,7 +227,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
-  icon: i-bx24-outline-links-list
+  icon: i-lucide-git-branch
   ---
   #title
   История изменений
