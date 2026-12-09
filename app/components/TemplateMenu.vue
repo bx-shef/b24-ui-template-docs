@@ -19,7 +19,7 @@ const items: DropdownMenuItem[] = ['starter', 'landing', 'docs', 'saas', 'dashbo
     <B24Button
       label="Документация"
       color="air-secondary"
-      trailing-icon="i-bx24-outline-chevron-down-s"
+      trailing-icon="i-bx24-outline-chevron-down-l"
       size="xs"
       class="-mb-[6px] font-semibold rounded-full truncate"
       :class="[open && 'bg-primary/15']"
