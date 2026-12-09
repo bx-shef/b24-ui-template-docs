@@ -45,11 +45,9 @@
     "@mapbox/node-pre-gyp@2": {
       "tar": "8.1.0"
     },
-    "readdir-glob@3": {
-      "minimatch": "11.0.10"
-    },
     "@bxshefby/b24ui-nuxt": {
       "@bxshefby/icons-json": "$@bxshefby/icons-json"
-    }
+    },
+    "minimatch": "11.0.10"
   }
 }
