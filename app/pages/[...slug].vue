@@ -43,7 +43,7 @@ const links = computed(() => {
   const links = []
   if (toc?.bottom?.edit) {
     links.push({
-      icon: 'i-bx24-outline-link',
+      icon: 'i-bx24-outline-go-to-l',
       label: 'Редактировать статью',
       to: `${toc.bottom.edit}/${page?.value?.stem}.${page?.value?.extension}`,
       target: '_blank'

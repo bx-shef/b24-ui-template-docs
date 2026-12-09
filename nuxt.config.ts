@@ -1,5 +1,6 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/image', 'nuxt-og-image', '@nuxt/content', '@bxshefby/b24ui-nuxt', '@nuxtjs/mcp-toolkit', 'nuxt-llms', 'nuxt-agent-discovery'],
+  icon: { clientBundle: { icons: ['lucide:file-code', 'lucide:git-branch'] } },
   ogImage: { zeroRuntime: true, defaults: { width: 1200, height: 630 }, fontSubsets: ['latin', 'cyrillic'] },
   site: { url: 'https://docs.templates.bx-shef.by', name: 'Документация Битрикс24 UI' },
   app: {
