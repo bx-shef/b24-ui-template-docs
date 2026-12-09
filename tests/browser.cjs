@@ -23,7 +23,18 @@ async function verify(browser, width, colorScheme) {
         return app && !app.config.globalProperties.$nuxt?.isHydrating
       })
     }
+    async function checkIcon(name) {
+      const icon = page.locator('[class*="' + name + '"]').filter({ visible: true }).first()
+      await icon.waitFor()
+      await page.waitForFunction(el => {
+        const style = getComputedStyle(el)
+        return style.maskImage !== 'none' || style.backgroundImage !== 'none'
+      }, await icon.elementHandle())
+    }
     await visit('/')
+    await checkIcon('bx24:outline-compass')
+    await checkIcon('lucide:file-code')
+    await checkIcon('lucide:git-branch')
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
@@ -45,6 +56,11 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('button', { name: 'Скопировать статью', exact: true }).click()
     await page.getByText('Статья скопирована.', { exact: true }).waitFor()
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Установка/)
+    await checkIcon('bx24:outline-multichoice-on')
+    await page.getByRole('button', { name: 'Другие действия со статьёй' }).click()
+    await checkIcon('simple-icons:openai')
+    await checkIcon('simple-icons:anthropic')
+    await page.keyboard.press('Escape')
     const markdown = await page.request.get(base + '/llms-full.txt')
     assert.equal(markdown.status(), 200)
     assert.match(await markdown.text(), /Установка/)
