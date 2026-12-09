@@ -79,7 +79,7 @@ orientation: horizontal
   size: lg
   target: _blank
   to: https://b24-ui.bx-shef.by/
-  trailingIcon: i-bx24-outline-arrow-right-m
+  trailingIcon: i-bx24-outline-arrow-right-l
   color: air-secondary
   ---
   Открыть библиотеку
@@ -163,7 +163,7 @@ orientation: horizontal
   size: lg
   target: _blank
   to: https://content.nuxt.com/docs/getting-started/installation
-  trailingIcon: i-bx24-outline-arrow-right-m
+  trailingIcon: i-bx24-outline-arrow-right-l
   color: air-secondary
   ---
   Документация Nuxt Content
@@ -244,7 +244,7 @@ orientation: horizontal
     - label: Перейти к началу
       to: '/getting-started'
       color: air-primary
-      trailingIcon: i-bx24-outline-arrow-right-m
+      trailingIcon: i-bx24-outline-arrow-right-l
     - label: Открыть GitHub
       to: 'https://github.com/bx-shef/b24-ui-template-docs'
       target: _blank
