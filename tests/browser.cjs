@@ -42,6 +42,8 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
     await page.keyboard.press('Control+k')
     const search = page.getByPlaceholder('Найти в документации')
+    await search.fill('накладная')
+    await page.getByRole('option').filter({ hasText: /Приёмка поставки|Накладная и фактическое количество/ }).first().waitFor()
     await search.fill('Производственная сборка')
     await page.getByRole('option').filter({ hasText: /Производственная сборка/ }).first().click()
     await page.waitForURL(url => url.pathname === '/getting-started/installation')
