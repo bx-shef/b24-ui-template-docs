@@ -50,6 +50,13 @@ const links = computed(() => {
     })
   }
 
+  links.push({
+    icon: 'i-bx24-file-type-markdown',
+    label: 'Открыть как Markdown',
+    to: `/raw${routePath.value}.md`,
+    target: '_blank'
+  })
+
   return [...links, ...(toc?.bottom?.links || [])].filter(Boolean)
 })
 </script>
