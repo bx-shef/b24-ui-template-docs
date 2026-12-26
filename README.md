@@ -7,7 +7,7 @@
 [Открыть демо](https://docs.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
 
 ```sh
-git clone https://github.com/bx-shef/b24-ui-template-docs.git
+git clone --branch main https://github.com/bx-shef/b24-ui-template-docs.git
 cd b24-ui-template-docs
 npm ci
 npm run dev
@@ -48,7 +48,7 @@ node .output/server/index.mjs
 
 ## Публикация
 
-Docker-пайплайн берёт исходники из закреплённой ревизии, запускает Nuxt и задаёт номер GitHub Actions в `/template-build.json`. Откройте «О шаблоне» в подвале для перехода к сборке, семейству и настройкам анонимной статистики. В самостоятельном проекте GA4 и Метрика включаются через идентификаторы в метаданных сборки и согласие посетителя.
+Docker-пайплайн берёт исходники из проверенной ветки `main`, запускает Nuxt и задаёт номер GitHub Actions в `/template-build.json`. Откройте «О шаблоне» в подвале для перехода к сборке, семейству и настройкам анонимной статистики. В самостоятельном проекте GA4 и Метрика включаются через идентификаторы в метаданных сборки и согласие посетителя.
 
 Дерево коллекции, включая активную ветвь, выводит B24ContentNavigation из Битрикс24 UI 2.20.0. Публикацию Markdown и списка ресурсов обслуживают nuxt-agent-discovery и nuxt-llms.
 
