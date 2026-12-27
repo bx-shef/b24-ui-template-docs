@@ -8,7 +8,13 @@ const { header } = useAppConfig()
 <template>
   <B24Header
     v-model:open="open"
-    :b24ui="{ center: 'flex-1' }"
+    :b24ui="{
+      center: 'flex-1',
+      container: 'max-sm:px-2 max-sm:gap-1',
+      header: 'max-sm:px-2 max-sm:gap-1',
+      left: 'max-sm:gap-1',
+      right: 'max-sm:gap-0'
+    }"
     :to="header?.to || '/'"
   >
     <B24ContentSearchButton
@@ -30,7 +36,7 @@ const { header } = useAppConfig()
           :alt="header.logo.alt"
           class="h-6 w-auto"
         />
-        <span v-else class="font-bold tracking-tight">
+        <span v-else class="font-bold tracking-tight whitespace-nowrap">
           <span class="hidden sm:inline">{{ header.title }}</span>
           <span class="sm:hidden">{{ header.shortTitle || header.title }}</span>
         </span>

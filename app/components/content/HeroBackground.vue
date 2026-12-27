@@ -26,7 +26,8 @@ onMounted(() => {
       viewBox="0 0 1440 181"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      class="pointer-events-none"
+      class="pointer-events-none w-full max-h-14"
+      preserveAspectRatio="none"
     >
       <mask
         id="path-1-inside-1_414_5526"

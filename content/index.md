@@ -31,7 +31,8 @@ orientation: horizontal
   ---
   icon: i-bx24-social-github
   color: air-secondary
-
+  b24ui:
+    leadingIcon: size-5!
   size: xl
   to: https://github.com/bx-shef/b24-ui-template-docs
   target: _blank

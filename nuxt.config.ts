@@ -10,7 +10,13 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'ru' },
       title: 'Документация Битрикс24 UI',
+      link: [
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/manifest.webmanifest' }
+      ],
       meta: [
+        { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#262626', media: '(prefers-color-scheme: dark)' },
         {
           name: 'description',
           content: 'Шаблон документации с поиском, Markdown, примерами компонентов и MCP для базы знаний Битрикс24.'

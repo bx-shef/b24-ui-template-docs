@@ -2,7 +2,7 @@
   <B24Container>
     <B24Page>
       <template #left>
-        <B24PageAside>
+        <B24PageAside class="lg:pt-8">
           <DocsNavigation />
         </B24PageAside>
       </template>

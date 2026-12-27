@@ -17,15 +17,18 @@ const items: DropdownMenuItem[] = ['starter', 'landing', 'docs', 'saas', 'dashbo
     size="xs"
   >
     <B24Button
-      label="Документация"
+      aria-label="Документация — выбрать шаблон"
       color="air-secondary"
       trailing-icon="i-bx24-outline-chevron-down-l"
       size="xs"
-      class="-mb-[6px] font-semibold rounded-full truncate"
+      class="font-semibold rounded-full whitespace-nowrap"
       :class="[open && 'bg-primary/15']"
       :b24ui="{
         trailingIcon: ['transition-transform duration-200', open ? 'rotate-180' : undefined].filter(Boolean).join(' ')
       }"
-    />
+    >
+      <span class="max-[420px]:hidden">Документация</span>
+      <span class="min-[420px]:hidden">Docs</span>
+    </B24Button>
   </B24DropdownMenu>
 </template>

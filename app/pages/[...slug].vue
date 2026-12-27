@@ -79,7 +79,7 @@ const links = computed(() => {
       </template>
     </B24PageHeader>
 
-    <B24PageBody>
+    <B24PageBody class="docs-article">
       <ContentRenderer
         v-if="page"
         :value="page"
@@ -95,6 +95,7 @@ const links = computed(() => {
       #right
     >
       <B24ContentToc
+        class="lg:pt-8"
         :title="toc?.title"
         :links="page.body?.toc?.links"
       >
