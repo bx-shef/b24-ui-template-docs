@@ -2,7 +2,8 @@
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import type { NuxtError } from '#app'
 
-defineProps<{
+useColorMode()
+const props = defineProps<{
   error: NuxtError
 }>()
 
@@ -29,12 +30,20 @@ provide('navigation', navigation)
   <B24App :locale="ru">
     <AppHeader />
 
-    <B24Error :error="error" />
+    <B24Error
+      :error="props.error.statusCode === 404 ? {
+        statusCode: 404,
+        statusMessage: 'Страница не найдена',
+        message: 'Проверьте адрес страницы или воспользуйтесь поиском.'
+      } : props.error"
+      :clear="{ label: 'На главную', to: '/' }"
+    />
 
     <AppFooter />
 
     <ClientOnly>
       <LazyB24ContentSearch
+        class="docs-search"
         :files="files ?? []"
         placeholder="Найти в документации"
         :navigation="navigation ?? []"

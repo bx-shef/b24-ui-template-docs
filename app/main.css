@@ -13,3 +13,14 @@ body { color: var(--ui-color-base-1); background: var(--ui-color-bg-content-prim
   font-style: normal;
   font-weight: 100 900;
 }
+
+.docs-article :is(th, td) { font-size: 1rem; }
+.docs-search [data-slot="itemLabel"] mark,
+.docs-search [data-slot="itemDescription"] mark {
+  background-color: var(--ui-color-design-selection-bg);
+  color: var(--ui-color-base-1);
+  font-weight: 600;
+}
+
+/* Keep the complete text searchable without rendering flattened table cells in the result row. */
+.docs-search [data-slot="itemLabelSuffix"] { display: none; }

@@ -1,5 +1,7 @@
 # Docs · Битрикс24 UI
 
+Шаблон базы знаний на Nuxt Content и Битрикс24 UI для команд, которые ведут документацию и рабочие инструкции в Markdown. На примере кофейни можно проверить навигацию, поиск по статьям и доступ к материалам через MCP.
+
 [![Docs — готовый шаблон приложения](screenshots/readme-cover.webp)](https://docs.templates.bx-shef.by/)
 
 ![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
