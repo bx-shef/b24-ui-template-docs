@@ -1,3 +1,5 @@
+const highlightTheme = { light: 'github-light-high-contrast', default: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }
+
 export default defineNuxtConfig({
   modules: ['@nuxt/image', 'nuxt-og-image', '@nuxt/content', '@bxshefby/b24ui-nuxt', '@nuxtjs/mcp-toolkit', 'nuxt-llms', 'nuxt-agent-discovery'],
   icon: {
@@ -45,10 +47,11 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/main.css'],
+  mdc: { highlight: { theme: highlightTheme } },
   content: {
     build: {
       markdown: {
-        highlight: { theme: { default: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } }
+        highlight: { theme: highlightTheme }
       }
     },
     experimental: { sqliteConnector: 'native' }
