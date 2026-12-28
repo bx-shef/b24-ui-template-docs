@@ -1,3 +1,5 @@
+[Карта проекта](docs/project-map.md)
+
 # Работа с Docs
 
 Репозиторий содержит сайт документации с коллекциями Markdown, полнотекстовым поиском и MCP. Оригинал и фиксированная ревизия доступны в [Nuxt UI](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc).
