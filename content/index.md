@@ -89,6 +89,7 @@ orientation: horizontal
 #features
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-palette
   ---
   #title
@@ -100,6 +101,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-text
   ---
   #title
@@ -111,6 +113,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-layers
   ---
   #title
@@ -122,6 +125,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-search
   ---
   #title
@@ -133,6 +137,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-compass
   ---
   #title
@@ -144,6 +149,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-moon
   ---
   #title
@@ -173,6 +179,7 @@ orientation: horizontal
 #features
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-file-type-markdown
   ---
   #title
@@ -184,6 +191,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-file
   ---
   #title
@@ -195,6 +203,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-developer-resources
   ---
   #title
@@ -206,6 +215,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-bx24-outline-database
   ---
   #title
@@ -217,6 +227,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-lucide-file-code
   ---
   #title
@@ -228,6 +239,7 @@ orientation: horizontal
 
   :::b24-page-feature
   ---
+  as: li
   icon: i-lucide-git-branch
   ---
   #title
