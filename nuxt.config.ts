@@ -46,6 +46,11 @@ export default defineNuxtConfig({
   },
   css: ['~/main.css'],
   content: {
+    build: {
+      markdown: {
+        highlight: { theme: { default: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } }
+      }
+    },
     experimental: { sqliteConnector: 'native' }
   },
   agentDiscovery: { siteUrl: 'https://docs.templates.bx-shef.by', siteName: 'Документация Битрикс24 UI' },
