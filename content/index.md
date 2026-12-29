@@ -1,6 +1,6 @@
 ---
-title: Документация Битрикс24 UI
-description: Создайте базу знаний для команды на компонентах Битрикс24 UI и Nuxt Content.
+title: Документация Bitrix24 UI
+description: Создайте базу знаний для команды на компонентах Bitrix24 UI и Nuxt Content.
 ---
 
 ::b24-page-hero{class="dark:bg-gradient-to-b from-neutral-900 to-neutral-950"}
@@ -14,7 +14,7 @@ orientation: horizontal
 Создайте свою [базу знаний]{.text-primary}
 
 #description
-Соберите инструкции команды в одном месте. Битрикс24 UI отвечает за интерфейс, а Nuxt Content связывает статьи, поиск и оглавление. Посмотрите [пример кофейни](/guide/start).
+Соберите инструкции команды в одном месте. Bitrix24 UI отвечает за интерфейс, а Nuxt Content связывает статьи, поиск и оглавление. Посмотрите [пример кофейни](/guide/start).
 
 #links
   :::b24-button
@@ -72,7 +72,7 @@ orientation: horizontal
 
 ::b24-page-section{class="dark:bg-neutral-950"}
 #title
-Интерфейс на Битрикс24 UI
+Интерфейс на Bitrix24 UI
 
 #links
   :::b24-button
