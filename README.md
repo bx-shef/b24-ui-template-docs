@@ -1,6 +1,8 @@
-# Docs · Битрикс24 UI
+[Карта проекта](docs/project-map.md)
 
-Шаблон базы знаний на Nuxt Content и Битрикс24 UI для команд, которые ведут документацию и рабочие инструкции в Markdown. На примере кофейни можно проверить навигацию, поиск по статьям и доступ к материалам через MCP.
+# Docs · Bitrix24 UI
+
+Шаблон базы знаний на Nuxt Content и Bitrix24 UI для команд, которые ведут документацию и рабочие инструкции в Markdown. На примере кофейни можно проверить навигацию, поиск по статьям и доступ к материалам через MCP.
 
 [![Docs — готовый шаблон приложения](screenshots/readme-cover.webp)](https://docs.templates.bx-shef.by/)
 
@@ -52,7 +54,7 @@ node .output/server/index.mjs
 
 Docker-пайплайн берёт исходники из проверенной ветки `main`, запускает Nuxt и задаёт номер GitHub Actions в `/template-build.json`. Откройте «О шаблоне» в подвале для перехода к сборке, семейству и настройкам анонимной статистики. В самостоятельном проекте GA4 и Метрика включаются через идентификаторы в метаданных сборки и согласие посетителя.
 
-Дерево коллекции, включая активную ветвь, выводит B24ContentNavigation из Битрикс24 UI 2.20.0. Публикацию Markdown и списка ресурсов обслуживают nuxt-agent-discovery и nuxt-llms.
+Дерево коллекции, включая активную ветвь, выводит B24ContentNavigation из Bitrix24 UI 2.20.0. Публикацию Markdown и списка ресурсов обслуживают nuxt-agent-discovery и nuxt-llms.
 
 [Мобильный экран](screenshots/mobile.png) · [Каталог шаблонов](https://b24-ui.bx-shef.by/templates/) · [Библиотека](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/)
 

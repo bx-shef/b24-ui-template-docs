@@ -17,7 +17,7 @@ const items: DropdownMenuItem[] = ['starter', 'landing', 'docs', 'saas', 'dashbo
     size="xs"
   >
     <B24Button
-      aria-label="Документация — выбрать шаблон"
+      aria-label="Docs — Документация — выбрать шаблон"
       color="air-secondary"
       trailing-icon="i-bx24-outline-chevron-down-l"
       size="xs"

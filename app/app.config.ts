@@ -1,11 +1,11 @@
 export default defineAppConfig({
   colorMode: true,
   colorModeInitialValue: 'auto',
-  seo: { siteName: 'Документация Битрикс24 UI' },
+  seo: { siteName: 'Документация Bitrix24 UI' },
   header: {
-    title: 'Битрикс24 UI',
+    title: 'Bitrix24 UI',
     shortTitle: 'B24 UI',
-    logo: { light: '', dark: '', alt: 'Битрикс24 UI' },
+    logo: { light: '', dark: '', alt: 'Bitrix24 UI' },
     to: '/', search: true, colorMode: true,
     links: [{ icon: 'i-bx24-social-github', 'aria-label': 'GitHub', to: 'https://github.com/bx-shef/b24-ui-template-docs', target: '_blank' }]
   },
@@ -18,7 +18,7 @@ export default defineAppConfig({
     }
   },
   footer: {
-    credits: 'Битрикс24 UI · Документация',
+    credits: 'Bitrix24 UI · Документация',
     colorMode: false,
     links: [{ label: 'JS SDK', to: 'https://b24-js-sdk.bx-shef.by/' }, { label: 'Иконки', to: 'https://b24-icons.bx-shef.by/' }]
   }
